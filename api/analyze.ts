@@ -15,7 +15,7 @@ export default async function handler(req: any, res: any) {
     return res.status(400).json({ error: 'Paste a request of 1 to 4000 characters.' });
   const key = process.env.GEMINI_API_KEY;
   if (!key) return res.status(500).json({ error: 'The server has no API key. Add GEMINI_API_KEY and redeploy.' });
-  const model = process.env.GEMINI_MODEL || 'gemini-flash-latest';
+  const model = process.env.GEMINI_MODEL || 'gemini-3.5-flash-lite';
   try {
     const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
       method: 'POST',
