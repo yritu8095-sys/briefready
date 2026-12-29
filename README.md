@@ -1,10 +1,18 @@
+<div align="center">
+
 # 📝 BriefReady
 
-### Know what the client said, and what they never told you.
+### Vague request in. Clear brief out.
+
+![React](https://img.shields.io/badge/React-20232A?logo=react) ![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?logo=typescript&logoColor=white) ![Vite](https://img.shields.io/badge/Vite-646CFF?logo=vite&logoColor=white) ![Gemini](https://img.shields.io/badge/Google%20Gemini-4285F4?logo=googlegemini&logoColor=white)
 
 **Team ScopeSquad** · Ritu Yadav · Arya Jha · CodeOfDuty Hackathon
 
 🔗 **Live app:** _add your Vercel link_
+
+[Problem](#the-problem) · [See it work](#-see-it-work) · [Evidence lock](#-what-makes-it-different-the-evidence-lock) · [Run it](#run-it) · [Roadmap](#roadmap-three-improvements-for-round-3)
+
+</div>
 
 ---
 
@@ -21,6 +29,22 @@ Paste one request. BriefReady sorts it into three honest labels:
 | 🟢 **Confirmed** | Stated in the request, with the client’s exact words |
 | 🟠 **Unclear** | Vague or contradictory, with a question to ask |
 | 🔴 **Missing** | A key decision nobody mentioned |
+
+## ✨ See it work
+**The client writes:**
+> Need a simple website for my bakery ASAP, with our menu and a way to order. I will send the photos.
+
+**BriefReady answers:**
+
+| | Point | Why |
+|---|---|---|
+| 🟢 | Show the menu | “with our menu” |
+| 🟢 | Client sends photos | “I will send the photos” |
+| 🟠 | Ordering method | “a way to order”: phone, form or payment? |
+| 🟠 | Deadline | “ASAP”: which date? |
+| 🔴 | Budget | Never mentioned |
+
+_Illustrative sample, the same one behind the **Show a sample result** button._
 
 ## Try it in 30 seconds
 1. Open the app and press **Show a sample result**.
