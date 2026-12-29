@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="docs/banner.svg" alt="BriefReady: vague request in, clear brief out" width="100%">
+<img src="banner%20(1).svg" alt="BriefReady: vague request in, clear brief out" width="100%">
 
 ![React](https://img.shields.io/badge/REACT-APP-61DAFB?style=for-the-badge&logo=react) ![TypeScript](https://img.shields.io/badge/TYPESCRIPT-STRICT-3178C6?style=for-the-badge&logo=typescript&logoColor=white) ![Gemini](https://img.shields.io/badge/GOOGLE-GEMINI-4285F4?style=for-the-badge&logo=googlegemini&logoColor=white)
 
@@ -18,7 +18,7 @@
 |:---:|:---:|:---:|
 | Requests leave out key details | Check every point against the client's words | A brief that shows what still needs an answer |
 
-<div align="center"><img src="docs/stats.svg" alt="3 labels, 9 decisions, at most 7 questions, 6 tests" width="100%"></div>
+<div align="center"><img src="stats.svg" alt="3 labels, 9 decisions, at most 7 questions, 6 tests" width="100%"></div>
 
 ## The problem
 > “Build a modern website quickly.”
