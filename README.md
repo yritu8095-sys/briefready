@@ -1,20 +1,24 @@
 <div align="center">
 
-# 📝 BriefReady
+<img src="docs/banner.svg" alt="BriefReady: vague request in, clear brief out" width="100%">
 
-### Vague request in. Clear brief out.
+![React](https://img.shields.io/badge/REACT-APP-61DAFB?style=for-the-badge&logo=react) ![TypeScript](https://img.shields.io/badge/TYPESCRIPT-STRICT-3178C6?style=for-the-badge&logo=typescript&logoColor=white) ![Gemini](https://img.shields.io/badge/GOOGLE-GEMINI-4285F4?style=for-the-badge&logo=googlegemini&logoColor=white)
 
-![React](https://img.shields.io/badge/React-20232A?logo=react) ![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?logo=typescript&logoColor=white) ![Vite](https://img.shields.io/badge/Vite-646CFF?logo=vite&logoColor=white) ![Gemini](https://img.shields.io/badge/Google%20Gemini-4285F4?logo=googlegemini&logoColor=white)
+[🎯 Overview](#-the-story) • [✨ Demo](#-see-it-work) • [🔒 Evidence lock](#-what-makes-it-different-the-evidence-lock) • [🚀 Run it](#-run-it)
 
 **Team ScopeSquad** · Ritu Yadav · Arya Jha · CodeOfDuty Hackathon
 
 🔗 **Live app:** _add your Vercel link_
 
-[Problem](#the-problem) · [See it work](#-see-it-work) · [Evidence lock](#-what-makes-it-different-the-evidence-lock) · [Run it](#run-it) · [Roadmap](#roadmap-three-improvements-for-round-3)
-
 </div>
 
----
+## 📖 The story
+
+| 😵 Problem | 🔍 Approach | ✅ Outcome |
+|:---:|:---:|:---:|
+| Requests leave out key details | Check every point against the client's words | A brief that shows what still needs an answer |
+
+<div align="center"><img src="docs/stats.svg" alt="3 labels, 9 decisions, at most 7 questions, 6 tests" width="100%"></div>
 
 ## The problem
 > “Build a modern website quickly.”
@@ -72,7 +76,7 @@ flowchart LR
 | API key only on the server | It never reaches the browser |
 | No database or accounts | Less data to protect |
 
-## Run it
+## 🚀 Run it
 ```bash
 npm install
 npm test          # 6 tests for the evidence lock, questions and brief
