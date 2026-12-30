@@ -39,7 +39,7 @@ export function verify(source: string, items: z.infer<typeof Item>[]) {
     const ok = q.length > 1 && src.includes(q) && numbers.every(n => quoted.includes(n));
     (ok ? accepted : rejected).push(it);
   }
-  const covered = new Set(accepted.map(p => p.topic));
+    const covered = new Set(accepted.filter(p => !/\b(no|not)\b/i.test(p.quote)).map(p => p.topic));
   const missing: Point[] = ORDER.filter(t => !covered.has(t)).map(t => ({
     topic: t, status: 'Missing', text: `${t[0].toUpperCase()}${t.slice(1)} not stated`, quote: '', question: TOPICS[t],
   }));
