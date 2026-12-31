@@ -60,7 +60,7 @@ export default function App() {
 
       {source && <>
         <div className="counts">{(['Confirmed', 'Unclear', 'Missing'] as const).map(k => <div key={k} className={k}><strong>{count(k)}</strong><span>{k}</span></div>)}</div>
-        <label htmlFor="ready">{settled} of {total} decisions settled</label>
+                <label htmlFor="ready">{settled} of {total} key decisions fully settled (one decision can have several points)</label>
         <progress id="ready" max={total} value={settled} />
         <section className="split">
           <div>
