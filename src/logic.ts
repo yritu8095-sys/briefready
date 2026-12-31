@@ -28,6 +28,11 @@ export type Point = Omit<z.infer<typeof Item>, 'status'> & { status: 'Confirmed'
 const norm = (s: string) => s.toLowerCase().replace(/[‘’]/g, "'").replace(/[“”]/g, '"').replace(/\s+/g, ' ').trim();
 
 /** Evidence lock: keeps a point only if its quote and its numbers are in the request. */
+/** "No login needed" rules something out, so it is not a deliverable. */
+export const excluded = (p: { quote: string }) => /^\s*(no|without)\b|\b(not|no) (needed|required)\b|\bdo(n't| not) (need|want)\b/i.test(p.quote);
+
+const LABEL = (t: Topic) => t === 'done' ? 'Definition of done' : `${t[0].toUpperCase()}${t.slice(1)}`;
+
 export function verify(source: string, items: z.infer<typeof Item>[]) {
   const src = norm(source);
   const accepted: Point[] = [];
@@ -39,9 +44,9 @@ export function verify(source: string, items: z.infer<typeof Item>[]) {
     const ok = q.length > 1 && src.includes(q) && numbers.every(n => quoted.includes(n));
     (ok ? accepted : rejected).push(it);
   }
-    const covered = new Set(accepted.filter(p => !/\b(no|not)\b/i.test(p.quote)).map(p => p.topic));
+  const covered = new Set(accepted.filter(p => !excluded(p)).map(p => p.topic));
   const missing: Point[] = ORDER.filter(t => !covered.has(t)).map(t => ({
-    topic: t, status: 'Missing', text: `${t[0].toUpperCase()}${t.slice(1)} not stated`, quote: '', question: TOPICS[t],
+    topic: t, status: 'Missing', text: `${LABEL(t)} not stated`, quote: '', question: TOPICS[t],
   }));
   return { points: [...accepted, ...missing], rejected };
 }
@@ -54,13 +59,14 @@ export function questions(points: Point[]) {
 
 export function brief(points: Point[]) {
   const lines = (Object.keys(TOPICS) as Topic[]).map(t => {
-    const ok = points.filter(p => p.topic === t && p.status === 'Confirmed').map(p => p.text);
+    const ok = points.filter(p => p.topic === t && p.status === 'Confirmed' && !excluded(p)).map(p => p.text);
     const open = points.some(p => p.topic === t && p.status !== 'Confirmed');
     const value = [...ok, ...(open || !ok.length ? ['To be confirmed'] : [])].join('; ');
-    return `${t[0].toUpperCase()}${t.slice(1)}: ${value}`;
+    return `${LABEL(t)}: ${value}`;
   });
-  const list = points.filter(p => p.status === 'Confirmed').map(p => `[ ] ${p.text}`);
-  return `PROJECT BRIEF\n${lines.join('\n')}\n\nDELIVERABLES CHECKLIST\n${list.join('\n') || 'To be confirmed'}`;
+  const list = points.filter(p => p.status === 'Confirmed' && !excluded(p)).map(p => `[ ] ${p.text}`);
+  const out = points.filter(p => p.status === 'Confirmed' && excluded(p)).map(p => `- ${p.text}`);
+  return `PROJECT BRIEF\n${lines.join('\n')}\n\nDELIVERABLES CHECKLIST\n${list.join('\n') || 'To be confirmed'}${out.length ? `\n\nNOT INCLUDED\n${out.join('\n')}` : ''}`;
 }
 
 export const SAMPLE = 'Need a simple website for my bakery ASAP, with our menu and a way to order. I will send the photos.';
