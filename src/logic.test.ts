@@ -11,3 +11,11 @@ describe('evidence lock', () => {
   it('asks at most 7 questions', () => expect(questions(verify('x', []).points)).toHaveLength(7));
   it('writes To be confirmed for open fields', () => expect(brief(verify(SAMPLE, SAMPLE_ITEMS).points)).toContain('Budget: To be confirmed'));
 });
+
+describe('exclusions', () => {
+  const src = 'I need a website. No login needed.';
+  const out = verify(src, [{ topic: 'features', status: 'Confirmed', text: 'Login is excluded', quote: 'No login needed', question: '' }]).points;
+  it('still asks about features', () => expect(questions(out)[0]).toContain('visitor'));
+  it('keeps exclusions out of the checklist', () => expect(brief(out)).toContain('NOT INCLUDED\n- Login is excluded'));
+  it('does not treat "no more than 5 pages" as excluded', () => expect(brief(verify('Not more than 5 pages', [{ topic: 'pages', status: 'Confirmed', text: 'At most 5 pages', quote: 'Not more than 5 pages', question: '' }]).points)).toContain('[ ] At most 5 pages'));
+});
