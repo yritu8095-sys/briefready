@@ -79,7 +79,7 @@ flowchart LR
 ## 🚀 Run it
 ```bash
 npm install
-npm test          # 6 tests for the evidence lock, questions and brief
+npm test          # 9 tests for the evidence lock, exclusions, questions and brief
 npx vercel dev    # needs GEMINI_API_KEY in .env.local
 ```
 
@@ -102,16 +102,20 @@ React · TypeScript · Vite · Zod · Vitest · Vercel · Google Gemini API · A
 2. **Conflict detection:** show both statements that disagree.
 3. **Saved brief versions:** see what changed.
 
-## User testing
-Not done yet. We will add testers’ real feedback and our changes here.
+## Testing and fixes
+Tested by the team on the live app. No outside user testing yet.
+
+| What we saw | What we changed |
+|---|---|
+| “No login needed” stopped the app asking about features | Exclusions no longer count as an answer |
+| An excluded item appeared in the deliverables checklist | It now appears under “Not included” |
+| One analysis failed on the live app | Added a retry and skip badly formed points |
 
 ## Team contributions
-| Member | Role and responsibility |
+| Member | Contribution |
 |---|---|
-| Ritu Yadav | Design and frontend: user flow, review screen, accessibility, user feedback |
-| Arya Jha | AI and backend: Gemini setup, quote verification review, testing, deployment |
-
-The initial code was generated with AI assistance. These are the areas each member is responsible for.
+| Ritu Yadav | Repository setup, Vercel deployment, API configuration, testing on the live app |
+| Arya Jha | Built a separate prototype of the same plan, used for comparison |
 
 ## AI disclosure
-Claude (Anthropic) generated the initial code and this README. Gemini analyses requests inside the app.
+Claude (Anthropic) generated the code, the bug fixes and this README. Gemini analyses requests inside the app.
