@@ -8,7 +8,7 @@
 
 **Team ScopeSquad** · Ritu Yadav · Arya Jha · CodeOfDuty Hackathon
 
-🔗 **Live app:** _add your Vercel link_
+ 🔗 **Live app:** https://briefready-three-blush.vercel.app
 
 </div>
 
