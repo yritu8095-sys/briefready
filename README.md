@@ -103,13 +103,21 @@ React · TypeScript · Vite · Zod · Vitest · Vercel · Google Gemini API · A
 3. **Saved brief versions:** see what changed.
 
 ## Testing and fixes
-Tested by the team on the live app. No outside user testing yet.
+Tested by the team on the live app, plus written feedback from one reviewer.
 
 | What we saw | What we changed |
 |---|---|
 | “No login needed” stopped the app asking about features | Exclusions no longer count as an answer |
 | An excluded item appeared in the deliverables checklist | It now appears under “Not included” |
 | One analysis failed on the live app | Added a retry and skip badly formed points |
+
+### Reviewer feedback
+> “Really useful concept! The UI is clean and easy to understand. I especially liked how it separates requirements into Confirmed, Unclear, and Missing. It would be even better with suggested questions and PDF export. Overall, a practical tool with good potential. Nice work!”
+
+| Suggestion | Status |
+|---|---|
+| Suggested questions | Already in the app, below the brief. Making them easier to find is a next step |
+| PDF export | Not built yet. Text copy and download work today |
 
 ## Team contributions
 | Member | Contribution |
@@ -118,4 +126,4 @@ Tested by the team on the live app. No outside user testing yet.
 | Arya Jha | Built a separate prototype of the same plan, used for comparison |
 
 ## AI disclosure
-Claude (Anthropic) generated the code, the bug fixes and this README. Gemini analyses requests inside the app.
+We used Claude (Anthropic) to write the code, bug fixes and this README. The team set up, deployed and tested the project. Google Gemini analyses requests inside the app.
