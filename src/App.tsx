@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { brief, Point, questions, Result, TOPICS, SAMPLE, SAMPLE_ITEMS, verify } from './logic';
+import { brief, excluded, Point, questions, Result, TOPICS, SAMPLE, SAMPLE_ITEMS, verify } from './logic';
 
 export default function App() {
   const [text, setText] = useState('');
@@ -40,7 +40,7 @@ export default function App() {
   const total = Object.keys(TOPICS).length;
   const settled = (Object.keys(TOPICS) as (keyof typeof TOPICS)[]).filter(t => {
     const own = points.filter(p => p.topic === t);
-    return own.length > 0 && own.every(p => p.status === 'Confirmed');
+    return own.some(p => !excluded(p)) && own.every(p => p.status === 'Confirmed');
   }).length;
   function download() {
     const a = document.createElement('a');
@@ -67,8 +67,8 @@ export default function App() {
             <h2>Original request</h2>
             <p className="note">Press a highlighted quote in the review to find it here.</p>
             <p className="source">{at < 0 ? source : <>{source.slice(0, at)}<mark>{source.slice(at, at + quote.length)}</mark>{source.slice(at + quote.length)}</>}</p>
-            {count('Confirmed') > 0 && <><h3>Deliverables checklist</h3>
-              <div className="checks">{points.filter(p => p.status === 'Confirmed').map(p => <label key={p.text}><input type="checkbox" /> {p.text}</label>)}</div></>}
+            {points.some(p => p.status === 'Confirmed' && !excluded(p)) && <><h3>Deliverables checklist</h3>
+              <div className="checks">{points.filter(p => p.status === 'Confirmed' && !excluded(p)).map(p => <label key={p.text}><input type="checkbox" /> {p.text}</label>)}</div></>}
           </div>
           <div>
             <h2>Review</h2>
